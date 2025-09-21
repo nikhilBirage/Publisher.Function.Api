@@ -2,6 +2,7 @@ using Azure.Storage.Blobs;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Publisher.Function.Api.Services;
 
 var host = new HostBuilder()
     .ConfigureFunctionsWebApplication()
@@ -20,6 +21,8 @@ var host = new HostBuilder()
 
         // Add other services as needed
         services.AddLogging();
+        // Register JSON File Service
+        services.AddSingleton<JsonFileService>();
     })
     .Build();
 

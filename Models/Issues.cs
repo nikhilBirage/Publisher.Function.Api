@@ -30,4 +30,10 @@ namespace Publisher.Function.Api.Models
         [JsonPropertyName("downloads")]
         public int Downloads { get; set; }
     }
+
+    public class IssuesCollection
+    {
+        [JsonPropertyName("issues")]
+        public List<Issues> Issues { get; set; } = new List<Issues>();
+    }
 }
